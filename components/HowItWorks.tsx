@@ -9,7 +9,7 @@ const steps = [
   {
     icon: Gauge,
     title: "Log your meter reading",
-    description: "Check your meter every few days and log the number — takes 10 seconds.",
+    description: "Check your meter every few days and log the number, takes 10 seconds.",
   },
   {
     icon: TrendingUp,

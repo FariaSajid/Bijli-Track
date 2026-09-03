@@ -9,9 +9,9 @@ export const appInfo = {
   name: "BijliTrack",
   tagline: "Track your units. Beat the 200-unit trap. Never get shocked by your bill again.",
   description:
-    "A free, private electricity-usage tracker for Pakistani households. Log your meter readings, see your estimated bill update live, and get warned before you cross into a costlier tariff slab — all stored only on your own device.",
+    "A free, private electricity-usage tracker for Pakistani households. Log your meter readings, see your estimated bill update live, and get warned before you cross into a costlier tariff slab, all stored only on your own device.",
   authorName: "Faria Sajid",
-  authorPortfolio: "https://fariasajid.github.io",
+  authorPortfolio: "https://faria-portfolio-qcj90r90j-faria5.vercel.app/",
   authorGithub: "https://github.com/FariaSajid",
 };
 
@@ -66,17 +66,17 @@ export const faqs = [
   {
     question: "Is my data safe? Where is it stored?",
     answer:
-      "Everything you enter — your consumer number, readings, schedule — is stored only in your own browser's localStorage. Nothing is sent to any server, because this app doesn't have one. That also means your data won't sync across devices, and clearing your browser data will erase it.",
+      "Everything you enter: your consumer number, readings, schedule is stored only in your own browser's localStorage. Nothing is sent to any server, because this app doesn't have one. That also means your data won't sync across devices, and clearing your browser data will erase it.",
   },
   {
     question: "Is the password protection real security?",
     answer:
-      "It's a soft privacy layer, not real security. Your password is hashed (never stored as plain text), but since there's no server to verify against, this mainly stops casual snooping on a shared device — it isn't bank-grade protection. Don't reuse an important password here.",
+      "It's a soft privacy layer, not real security. Your password is hashed (never stored as plain text), but since there's no server to verify against, this mainly stops casual snooping on a shared device, it isn't bank-grade protection. Don't reuse an important password here.",
   },
   {
     question: "How accurate is the estimated bill?",
     answer:
-      "It estimates energy charges (units × your configured slab rate, using Pakistan's real 'whole-slab' billing rule — crossing a slab boundary reprices your entire month's units, not just the extra ones) plus a fixed monthly charge. It does NOT include GST, electricity duty, TV fee, or the Fuel Price Adjustment, all of which vary and add to your real bill.",
+      "It estimates energy charges (units × your configured slab rate, using Pakistan's real 'whole-slab' billing rule, crossing a slab boundary reprices your entire month's units, not just the extra ones) plus a fixed monthly charge. It does NOT include GST, electricity duty, TV fee, or the Fuel Price Adjustment, all of which vary and add to your real bill.",
   },
   {
     question: "Where does the load-shedding schedule come from?",
@@ -86,11 +86,11 @@ export const faqs = [
   {
     question: "I forgot my password. What now?",
     answer:
-      "Since there's no backend to verify your identity, 'forgot password' works by simply removing the old password after you confirm — this is safe precisely because your data never leaves your browser in the first place.",
+      "Since there's no backend to verify your identity, 'forgot password' works by simply removing the old password after you confirm this is safe precisely because your data never leaves your browser in the first place.",
   },
   {
     question: "Can I use this on multiple devices?",
     answer:
-      "Each browser/device keeps its own separate copy of your data — there's no sync. If you log in with the same consumer number on another device, it'll start fresh there.",
+      "Each browser/device keeps its own separate copy of your data so there's no sync. If you log in with the same consumer number on another device, it'll start fresh there.",
   },
 ];

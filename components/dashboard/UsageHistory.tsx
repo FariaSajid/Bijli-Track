@@ -7,7 +7,7 @@ export function UsageHistory({ readings }: { readings: MeterReading[] }) {
       <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
         <h2 className="font-display text-lg font-semibold text-foreground">Usage History</h2>
         <p className="mt-2 text-sm text-foreground-muted">
-          No readings logged yet — add your first meter reading to start tracking.
+          No readings logged yet, add your first meter reading to start tracking.
         </p>
       </div>
     );

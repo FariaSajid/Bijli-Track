@@ -44,7 +44,7 @@ export function AuthCard({ onSuccess }: { onSuccess: () => void }) {
         // LOGIN flow
         if (existing.passwordHash) {
           if (!password) {
-            showToast("This profile has a password — please enter it.", "error");
+            showToast("This profile has a password, please enter it.", "error");
             setIsSubmitting(false);
             return;
           }

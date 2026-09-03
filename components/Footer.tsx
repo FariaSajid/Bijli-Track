@@ -9,7 +9,7 @@ export function Footer() {
           <div>
             <p className="font-display text-lg font-semibold">{appInfo.name}</p>
             <p className="mt-1 text-sm text-silver">
-              Built by {appInfo.authorName} — a practice project, not an official utility tool.
+              Built by {appInfo.authorName}, a practice project, not an official utility tool.
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -35,7 +35,7 @@ export function Footer() {
         </div>
         <p className="mt-6 border-t border-slate pt-6 text-xs text-silver">
           Tariff rates shown are sample estimates and may not match your current DISCO
-          bill — always verify against your latest bill. This tool estimates energy
+          bill, always verify against your latest bill. This tool estimates energy
           charges only and does not include taxes, fixed charges, or fuel price
           adjustments.
         </p>

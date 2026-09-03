@@ -30,7 +30,7 @@ export function LogReadingForm({
     const lastReading = profile.readings[profile.readings.length - 1];
     if (lastReading && value < lastReading.value) {
       showToast(
-        "This reading is lower than your last one — meters only go up. Double-check the number.",
+        "This reading is lower than your last one, meters only go up. Double-check the number.",
         "error"
       );
       return;
@@ -76,7 +76,7 @@ export function LogReadingForm({
 
         {!profile.baseline && (
           <p className="mb-4 rounded-lg bg-info-bg p-3 text-xs text-info">
-            This is your first reading — it&apos;ll be used as the starting point for this
+            This is your first reading, it&apos;ll be used as the starting point for this
             billing cycle.
           </p>
         )}

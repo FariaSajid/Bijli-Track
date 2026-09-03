@@ -28,7 +28,7 @@ export function Hero({ onAuthSuccess }: { onAuthSuccess: () => void }) {
             <li className="flex items-start gap-3">
               <TrendingDown className="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" />
               <span className="text-sm text-foreground-muted">
-                See your estimated bill update live as you log meter readings — and get
+                See your estimated bill update live as you log meter readings and get
                 warned before crossing into a costlier slab.
               </span>
             </li>
@@ -42,7 +42,7 @@ export function Hero({ onAuthSuccess }: { onAuthSuccess: () => void }) {
             <li className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" />
               <span className="text-sm text-foreground-muted">
-                No account, no server — everything stays only on your own device.
+                No account, no server, everything stays only on your own device.
               </span>
             </li>
           </ul>

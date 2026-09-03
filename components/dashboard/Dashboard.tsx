@@ -67,7 +67,7 @@ export function Dashboard({
       const nowAboveThreshold = after >= protectedThreshold;
 
       if (!wasAboveThreshold && nowAboveThreshold) {
-        const msg = `You've crossed ${protectedThreshold} units — your WHOLE month is now billed at the higher rate.`;
+        const msg = `You've crossed ${protectedThreshold} units, your WHOLE month is now billed at the higher rate.`;
         showToast(msg, "error");
         sendSystemNotification("BijliTrack: Threshold crossed", msg);
       } else if (

@@ -99,7 +99,7 @@ export function LoadSheddingCard({
         </div>
       ) : (
         <p className="mb-5 text-sm text-foreground-muted">
-          No schedule added yet — add your area&apos;s outage times below to see a live countdown.
+          No schedule added yet, add your area&apos;s outage times below to see a live countdown.
         </p>
       )}
 

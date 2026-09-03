@@ -7,7 +7,7 @@ const siteUrl = "https://bijlitrack.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${appInfo.name} — Electricity Unit & Bill Tracker for Pakistan`,
+  title: `${appInfo.name}`,
   description: appInfo.description,
   keywords: [
     "electricity bill tracker Pakistan",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: `${appInfo.name} — Electricity Unit & Bill Tracker`,
+    title: `${appInfo.name}`,
     description: appInfo.tagline,
     siteName: appInfo.name,
     locale: "en_PK",
