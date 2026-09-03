@@ -1,12 +1,12 @@
 import { Gauge, TrendingUp, AlertTriangle } from "lucide-react";
-import { tariffSlabs } from "@/data/config";
-import { estimateBill, getCurrentSlab, getNextSlabWarning, formatPKR } from "@/lib/billing";
+import { tariffSlabs, fixedMonthlyCharges } from "@/data/config";
+import { estimateTotalBill, getCurrentSlab, getNextSlabWarning, formatPKR } from "@/lib/billing";
 import { SlabProgressBar } from "./SlabProgressBar";
 
 export function UsageSummaryCard({ unitsUsed }: { unitsUsed: number }) {
-  const bill = estimateBill(unitsUsed, tariffSlabs);
+  const bill = estimateTotalBill(unitsUsed, tariffSlabs, fixedMonthlyCharges);
   const currentSlab = getCurrentSlab(unitsUsed, tariffSlabs);
-  const warning = getNextSlabWarning(unitsUsed, tariffSlabs);
+  const warning = getNextSlabWarning(unitsUsed, tariffSlabs, fixedMonthlyCharges);
 
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
@@ -24,7 +24,7 @@ export function UsageSummaryCard({ unitsUsed }: { unitsUsed: number }) {
         </div>
       </div>
 
-      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="mb-2 grid grid-cols-2 gap-4 sm:grid-cols-3">
         <div className="rounded-xl bg-surface-muted p-4">
           <p className="text-xs text-foreground-subtle">Units used</p>
           <p className="font-display text-2xl font-semibold text-foreground">{unitsUsed}</p>
@@ -41,6 +41,11 @@ export function UsageSummaryCard({ unitsUsed }: { unitsUsed: number }) {
           </p>
         </div>
       </div>
+
+      <p className="mb-6 text-xs text-foreground-subtle">
+        Includes energy cost + Rs {fixedMonthlyCharges} fixed charges. Excludes GST,
+        electricity duty, TV fee, and Fuel Price Adjustment.
+      </p>
 
       <SlabProgressBar unitsUsed={unitsUsed} />
 

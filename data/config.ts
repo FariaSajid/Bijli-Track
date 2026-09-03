@@ -16,29 +16,40 @@ export const appInfo = {
 };
 
 // ----------------------------------------------------------------------------
-// TARIFF SLABS — SAMPLE RATES, PLEASE UPDATE THESE
+// TARIFF SLABS
 // ----------------------------------------------------------------------------
-// NEPRA revises electricity rates every 1-3 months (Fuel Price Adjustments),
-// and rates differ slightly by DISCO (LESCO/FESCO/IESCO/MEPCO/etc). The
-// numbers below are reasonable *placeholders* based on public 2025 tariff
-// reporting — NOT guaranteed to match your current bill.
+// The 101-200 rate below is calibrated directly from a real IESCO bill
+// (134 units → Rs 1,496.34 energy cost ⇒ ~Rs 11.17/unit). The other slabs
+// are estimates extrapolated from that single data point and typical
+// published slab ratios — they have NOT been verified against a real bill
+// yet. If you have a bill from a month where usage crossed 200+ units,
+// recalibrate those rates the same way: (Cost of Electricity ÷ Units).
 //
-// To update: open your latest bill (or check nepra.org.pk / your DISCO's
-// site) and replace the `ratePerUnit` values below. minUnits/maxUnits define
-// the slab boundaries; you generally shouldn't need to change those unless
-// NEPRA changes the slab structure itself.
+// NEPRA revises rates every 1-3 months (Fuel Price Adjustments), and rates
+// differ slightly by DISCO (LESCO/FESCO/IESCO/MEPCO/etc) and by consumer
+// category (Protected vs Unprotected). Always cross-check against your
+// latest bill's "Cost of Electricity" line before trusting this for real
+// decisions.
 //
-// Note: this only estimates ENERGY charges (units × rate). Your real bill
-// also includes fixed/meter charges, GST, electricity duty, TV fee, and the
-// Fuel Price Adjustment — all of which vary and are NOT included here.
+// Note: this only estimates ENERGY charges (units × rate) plus the fixed
+// monthly charge below. Your real bill also includes GST, electricity duty,
+// TV fee, and the Fuel Price Adjustment — all of which vary and are NOT
+// included here.
 // ----------------------------------------------------------------------------
 export const tariffSlabs: TariffSlab[] = [
-  { minUnits: 1, maxUnits: 100, ratePerUnit: 15, label: "1–100 units" },
-  { minUnits: 101, maxUnits: 200, ratePerUnit: 22, label: "101–200 units" },
-  { minUnits: 201, maxUnits: 300, ratePerUnit: 35, label: "201–300 units" },
-  { minUnits: 301, maxUnits: 700, ratePerUnit: 45, label: "301–700 units" },
-  { minUnits: 701, maxUnits: Infinity, ratePerUnit: 55, label: "700+ units" },
+  { minUnits: 1, maxUnits: 100, ratePerUnit: 9, label: "1–100 units" },
+  { minUnits: 101, maxUnits: 200, ratePerUnit: 11.17, label: "101–200 units" }, // calibrated from real bill
+  { minUnits: 201, maxUnits: 300, ratePerUnit: 16, label: "201–300 units" },
+  { minUnits: 301, maxUnits: 700, ratePerUnit: 20, label: "301–700 units" },
+  { minUnits: 701, maxUnits: Infinity, ratePerUnit: 24, label: "700+ units" },
 ];
+
+// A flat charge that appears on (almost) every bill regardless of units
+// used — e.g. IESCO's "Fixed Charges" line was Rs 600 on the reference
+// bill. This is added on top of the energy estimate to get closer to the
+// real "payable" total. Update this from your own bill's "Fixed Charges"
+// line if it differs.
+export const fixedMonthlyCharges = 600;
 
 // The big one: 200 units is where "protected" domestic consumers lose their
 // discounted rate for the whole month if crossed. This is the threshold the
@@ -65,7 +76,7 @@ export const faqs = [
   {
     question: "How accurate is the estimated bill?",
     answer:
-      "It estimates energy charges only (units × your configured slab rate), using Pakistan's real 'whole-slab' billing rule — crossing a slab boundary reprices your entire month's units, not just the extra ones. It does NOT include fixed charges, GST, electricity duty, TV fee, or the Fuel Price Adjustment, all of which vary and add to your real bill.",
+      "It estimates energy charges (units × your configured slab rate, using Pakistan's real 'whole-slab' billing rule — crossing a slab boundary reprices your entire month's units, not just the extra ones) plus a fixed monthly charge. It does NOT include GST, electricity duty, TV fee, or the Fuel Price Adjustment, all of which vary and add to your real bill.",
   },
   {
     question: "Where does the load-shedding schedule come from?",
