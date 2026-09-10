@@ -11,7 +11,7 @@ export const appInfo = {
   description:
     "A free, private electricity-usage tracker for Pakistani households. Log your meter readings, see your estimated bill update live, and get warned before you cross into a costlier tariff slab, all stored only on your own device.",
   authorName: "Faria Sajid",
-  authorPortfolio: "https://faria-portfolio-qcj90r90j-faria5.vercel.app/",
+  authorPortfolio: "https://fariasajid.vercel.app/",
   authorGithub: "https://github.com/FariaSajid",
 };
 
